@@ -1,0 +1,69 @@
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- IDEs / Editors ----
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user
+*.swp
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.pyo
+*.pyd
+.coverage
+coverage/
+htmlcov/
+pip-wheel-metadata/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+# keep example env files tracked
+!.env.example
+
+# SQLite / local DB files
+*.sqlite3
+*.db
+
+# ---- Node / JS ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / output
+dist/
+build/
+out/
+.vite/
+
+# Specific frontend workspaces
+frontend/node_modules/
+clerk-react/node_modules/
+
+# Package archives
+*.tgz
+
+# Logs
+logs/
+*.log
+
+# Misc
+*.lock
+*.bak

@@ -10,9 +10,7 @@ export function AppProvider({ children }) {
   const [dbUser, setDbUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    setTokenProvider(() => getToken())
-  }, [getToken])
+  setTokenProvider(async () => await getToken())
 
   useEffect(() => {
     if (!isSignedIn) {

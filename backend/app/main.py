@@ -4,7 +4,7 @@ from .database import Base, engine
 from .routers import auth, users, shipments, dashboard
 from .config import settings
 
-# Create tables
+# Crear tablas
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -15,14 +15,16 @@ app = FastAPI(
     redoc_url="/api/redoc",
 )
 
+# Añadir middleware de CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://localhost:5173"],  # asegúrate del puerto
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["*"],  # Permite todos los métodos
+    allow_headers=["*"],  # Permite todos los headers
 )
 
+# Incluir routers
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(shipments.router)
@@ -31,7 +33,7 @@ app.include_router(dashboard.router)
 
 @app.get("/")
 def root():
-    return {"message": "Good news everyone — the Planet Express API is running! 🚀"}
+    return {"message": "Planet Express API running 🚀"}
 
 
 @app.get("/health")

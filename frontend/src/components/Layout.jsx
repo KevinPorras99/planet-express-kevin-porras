@@ -1,4 +1,5 @@
 import Navbar from './Navbar'
+import ChatWidget from './ChatWidget'
 
 export default function Layout({ children }) {
   return (
@@ -12,6 +13,7 @@ export default function Layout({ children }) {
           Planet Express, Inc. © 3000 — "Our Crew Is Replaceable. Your Package Isn't."
         </p>
       </footer>
+      <ChatWidget />
     </div>
   )
 }

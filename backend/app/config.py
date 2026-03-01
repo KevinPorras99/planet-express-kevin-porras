@@ -10,11 +10,13 @@ class Settings(BaseSettings):
     CLERK_JWKS_URL: str
     CLERK_DOMAIN: str = ""
     CLERK_AUDIENCE: str = ""
+    OPENAI_API_KEY: str = ""
     APP_ENV: str = "development"
     FRONTEND_URL: str = "http://localhost:5173"
 
     class Config:
         env_file = ".env"
+        extra = "ignore"
 
 
 settings = Settings()

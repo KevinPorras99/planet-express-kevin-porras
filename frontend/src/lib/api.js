@@ -45,4 +45,7 @@ export const cancelShipment = (id, reason) => api.patch(`/api/shipments/${id}/ca
 // Dashboard
 export const getDashboardStats = () => api.get('/api/dashboard/stats')
 
+// AI Chat
+export const chatWithAI = (message) => api.post('/api/ai/chat', { message })
+
 export default api

@@ -1,0 +1,38 @@
+@startuml
+title Database ERD - Planet Express
+
+entity "users" {
+  + id : UUID (PK)
+  --
+  email : varchar(255) <<unique>>
+  full_name : varchar(150)
+  password_hash : text
+  role : enum(admin, agent, customer)
+  is_active : boolean
+  created_at : timestamp
+}
+
+entity "shipment_requests" {
+  + id : UUID (PK)
+  --
+  customer_id : UUID (FK)
+  origin_galaxy : varchar(100)
+  origin_planet : varchar(100)
+  dest_galaxy : varchar(100)
+  dest_planet : varchar(100)
+  package_type : enum(fragile, weapons, regular)
+  weight_kg : numeric(8,2)
+  is_urgent : boolean
+  status : enum(pending, ready_for_transport, in_transit, delivered, cancelled)
+  assigned_route : varchar(150)
+  shipping_price : numeric(10,2)
+  agent_id : UUID (FK)
+  cancel_reason : text
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+users ||--o{ shipment_requests : customer_id
+users ||--o{ shipment_requests : agent_id
+
+@enduml

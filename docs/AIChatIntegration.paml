@@ -1,0 +1,19 @@
+@startuml
+title AI Chat Integration
+
+actor User
+participant Frontend
+participant "FastAPI AI Router"
+participant "LangChain Service"
+participant "OpenAI API"
+
+User -> Frontend : Escribir pregunta
+Frontend -> "FastAPI AI Router" : POST /api/ai/chat
+"FastAPI AI Router" -> "LangChain Service"
+"LangChain Service" -> "OpenAI API"
+"OpenAI API" --> "LangChain Service"
+"LangChain Service" --> "FastAPI AI Router"
+"FastAPI AI Router" --> Frontend
+Frontend --> User : Respuesta AI
+
+@enduml

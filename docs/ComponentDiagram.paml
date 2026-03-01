@@ -1,0 +1,51 @@
+@startuml
+title Backend - Component Diagram
+
+package "FastAPI Application" {
+
+  package "Routers" {
+    [auth_router]
+    [users_router]
+    [shipments_router]
+    [dashboard_router]
+    [ai_router]
+  }
+
+  package "Dependencies" {
+    [get_current_user]
+    [require_roles]
+  }
+
+  package "Services" {
+    [AuthService]
+    [ShipmentService]
+    [DashboardService]
+    [AIService]
+  }
+
+  package "Models" {
+    [User]
+    [ShipmentRequest]
+  }
+
+  package "Schemas (Pydantic)" {
+    [UserSchema]
+    [ShipmentSchema]
+  }
+
+}
+
+auth_router --> AuthService
+users_router --> AuthService
+shipments_router --> ShipmentService
+dashboard_router --> DashboardService
+ai_router --> AIService
+
+ShipmentService --> ShipmentRequest
+AuthService --> User
+ShipmentService --> User
+
+get_current_user --> AuthService
+require_roles --> get_current_user
+
+@enduml

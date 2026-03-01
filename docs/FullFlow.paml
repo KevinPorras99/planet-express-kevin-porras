@@ -1,0 +1,33 @@
+@startuml
+title Flujo Completo - Shipment Lifecycle
+
+actor Customer
+actor Agent
+participant Frontend
+participant API
+database DB
+
+Customer -> Frontend : Crear solicitud
+Frontend -> API : POST /shipments
+API -> DB : INSERT (status = pending)
+DB --> API
+API --> Frontend : Confirmación
+
+Agent -> Frontend : Ver pendientes
+Frontend -> API : GET /shipments?status=pending
+API -> DB : SELECT
+DB --> API
+API --> Frontend : Lista
+
+Agent -> Frontend : Procesar envío
+Frontend -> API : PATCH /shipments/{id}/process
+API -> DB : UPDATE status=ready_for_transport
+DB --> API
+API --> Frontend
+
+Frontend -> API : GET /dashboard/stats
+API -> DB : GROUP BY status
+DB --> API
+API --> Frontend : Stats actualizados
+
+@enduml

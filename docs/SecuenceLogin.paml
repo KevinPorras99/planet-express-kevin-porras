@@ -1,0 +1,21 @@
+@startuml
+title Secuencia - Login con JWT
+
+actor User
+participant "React Frontend"
+participant "FastAPI"
+database "PostgreSQL"
+
+User -> "React Frontend" : Submit Login
+"React Frontend" -> "FastAPI" : POST /api/auth/login
+
+"FastAPI" -> "PostgreSQL" : Buscar usuario por email
+"PostgreSQL" --> "FastAPI" : Datos usuario
+
+"FastAPI" -> "FastAPI" : Verificar bcrypt
+"FastAPI" -> "FastAPI" : Generar Access + Refresh JWT
+
+"FastAPI" --> "React Frontend" : Tokens
+"React Frontend" --> User : Login exitoso
+
+@enduml

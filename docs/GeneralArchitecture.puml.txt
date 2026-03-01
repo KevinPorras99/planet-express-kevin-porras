@@ -1,0 +1,27 @@
+@startuml
+title Planet Express Shipping Tracker - Arquitectura General
+
+actor User
+
+node "Frontend (React SPA)" {
+  component "Pages"
+  component "AuthContext"
+  component "Protected Routes"
+  component "Axios API Client"
+}
+
+node "Backend (FastAPI)" {
+  component "Routers"
+  component "Dependencies (Auth + RBAC)"
+  component "Services (Business Logic)"
+  component "SQLAlchemy ORM"
+}
+
+database "PostgreSQL" {
+}
+
+User --> "Frontend (React SPA)"
+"Frontend (React SPA)" --> "Backend (FastAPI)" : REST API (HTTPS + JWT)
+"Backend (FastAPI)" --> "PostgreSQL" : SQL Queries
+
+@enduml

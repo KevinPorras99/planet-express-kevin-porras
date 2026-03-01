@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useNavigate } from 'react-router-dom'
 import { listShipments, updateShipmentStatus } from '../lib/api'
 import StatusBadge from '../components/StatusBadge'
+import { useAppContext } from '../contexts/AppContext'
 
 const STATUSES = ['pending', 'ready_for_transport', 'in_transit', 'delivered', 'cancelled']
 
@@ -11,6 +12,8 @@ export default function AllShipments() {
   const [loading, setLoading] = useState(true)
   const [filterStatus, setFilterStatus] = useState(searchParams.get('status') || '')
   const [updatingId, setUpdatingId] = useState(null)
+  const { isAdmin, isAgent } = useAppContext()
+  const navigate = useNavigate()
 
   const fetchShipments = async () => {
     setLoading(true)
@@ -47,6 +50,15 @@ export default function AllShipments() {
         </div>
         <button onClick={fetchShipments} className="btn-secondary text-sm">↻ Refresh</button>
       </div>
+      {isAgent && !isAdmin && (
+        <div className="mb-4 text-sm text-pe-muted">
+          The agents <strong>can't</strong> change states here.
+          Use <button
+            className="underline"
+            onClick={() => navigate('/agent')}
+          >Processing Panel</button> to assign routes and prices and process orders.
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex gap-2 mb-6 flex-wrap">
@@ -91,7 +103,7 @@ export default function AllShipments() {
                 <th>Package</th>
                 <th>Price</th>
                 <th>Status</th>
-                <th>Admin Override</th>
+                {isAdmin && <th>Admin Override</th>}
               </tr>
             </thead>
             <tbody>
@@ -113,18 +125,20 @@ export default function AllShipments() {
                     {s.shipping_price ? `∂${s.shipping_price}` : '—'}
                   </td>
                   <td><StatusBadge status={s.status} /></td>
-                  <td>
-                    <select
-                      className="bg-pe-dark-3 border border-pe-dark-4 text-pe-light text-xs rounded px-2 py-1 focus:outline-none focus:border-pe-green disabled:opacity-50"
-                      value={s.status}
-                      disabled={updatingId === s.id}
-                      onChange={(e) => handleStatusChange(s.id, e.target.value)}
-                    >
-                      {STATUSES.map((st) => (
-                        <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
-                      ))}
-                    </select>
-                  </td>
+                  {isAdmin && (
+                    <td>
+                      <select
+                        className="bg-pe-dark-3 border border-pe-dark-4 text-pe-light text-xs rounded px-2 py-1 focus:outline-none focus:border-pe-green disabled:opacity-50"
+                        value={s.status}
+                        disabled={updatingId === s.id}
+                        onChange={(e) => handleStatusChange(s.id, e.target.value)}
+                      >
+                        {STATUSES.map((st) => (
+                          <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>
+                        ))}
+                      </select>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

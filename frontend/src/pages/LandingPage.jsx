@@ -24,8 +24,20 @@ export default function LandingPage() {
       <div className="relative z-10 max-w-2xl animate-slide-up">
         {/* Logo */}
         <div className="mb-8">
-          <div className="w-24 h-24 bg-gradient-to-br from-pe-green to-pe-green-dark rounded-full flex items-center justify-center text-5xl mx-auto mb-4 animate-pulse-glow shadow-xl">
-            🚀
+          <div className="w-48 h-48 flex items-center justify-center mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-pe-green/20 to-pe-red/20 border-2 border-pe-green/40 shadow-2xl shadow-pe-green/20">
+            <img 
+              src="/planet-express-logo-removebg.png" 
+              alt="Planet Express Logo"
+              className="w-full h-full object-cover animate-pulse-glow"
+              onError={(e) => {
+                // Si la imagen no carga, mostrar emoji
+                e.target.style.display = 'none'
+                const emoji = document.createElement('div')
+                emoji.className = 'text-6xl animate-pulse-glow absolute'
+                emoji.textContent = '🚀'
+                e.target.parentElement.appendChild(emoji)
+              }}
+            />
           </div>
           <h1 className="font-display font-800 text-4xl sm:text-5xl text-pe-light mb-2 tracking-tight">
             PLANET EXPRESS

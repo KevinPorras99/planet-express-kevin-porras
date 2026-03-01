@@ -7,6 +7,9 @@ const NAV_LINKS = {
   admin: [
     { to: '/dashboard', label: 'Dashboard', icon: '📊' },
     { to: '/shipments', label: 'All Shipments', icon: '📦' },
+    // admins can also act as customers when needed
+    { to: '/my-shipments', label: 'My Shipments', icon: '📦' },
+    { to: '/new-shipment', label: 'New Shipment', icon: '➕' },
     { to: '/users', label: 'Users', icon: '👥' },
   ],
   agent: [
@@ -45,9 +48,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <NavLink to="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 bg-pe-green rounded-full flex items-center justify-center text-lg">
-              🚀
-            </div>
+            <img 
+              src="/planet-express-logo-removebg.png" 
+              alt="Planet Express Logo"
+              className="w-9 h-9 rounded-full object-cover"
+            />
             <div className="hidden sm:block">
               <p className="font-display font-700 text-pe-light text-sm leading-tight">PLANET EXPRESS</p>
               <p className="font-mono text-pe-muted text-xs">Shipping Tracker</p>

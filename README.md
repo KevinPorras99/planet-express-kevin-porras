@@ -277,16 +277,18 @@ SET session_replication_role = DEFAULT;
 
 ## Roles y Permisos
 
-| Funcionalidad | Admin | Agent | Customer |
-|---------------|-------|-------|----------|
-| Dashboard con estadísticas | Si | Si | No |
-| Ver todos los envíos | Si | Si | NO |
-| Ver sus propios envíos | Si | No | Si |
-| Crear nuevo envío | Si | No | Si |
-| Procesar envío (ruta + precio) | Si | Si | No |
-| Cancelar envío propio | Si | Si | Si (solo pending) |
-| Forzar cambio de estado | Si | No | No |
-| Gestionar usuarios | Si | No | No |
+| Funcionalidad                     | Admin | Agent | Customer |
+|---------------                    |-------|-------|----------|
+| Dashboard con estadísticas        | Si    | Si    | No       |
+| Ver todos los envíos              | Si    | Si    | NO       |
+| Ver sus propios envíos            | Si    | No    | Si       |
+| Crear nuevo envío                 | Si    | No    | Si       |
+| Procesar envío (ruta + precio)    | Si    | Si    | No       |
+
+> **Nota para agentes:** la asignación de ruta/precio y el procesamiento de pedidos se realizan desde el panel de "Processing Panel". La vista "All Shipments" muestra información, pero no permite modificar estados; solo los administradores pueden usar la columna "Admin Override" para forzar cambios.
+| Cancelar envío propio             | Si    | Si    | Si (solo pending) |
+| Forzar cambio de estado           | Si    | No    | No       |
+| Gestionar usuarios                | Si    | No    | No       |
 
 El control de acceso se aplica tanto en el **frontend** (rutas y componentes ocultos) como en el **backend** (verificación del rol en cada endpoint).
 
@@ -364,6 +366,50 @@ cd frontend && npm run dev
 # Build de producción del frontend
 cd frontend && npm run build
 ```
+
+---
+
+## Chat de IA
+
+El proyecto incorpora un **chat inteligente** que responde preguntas sobre el
+universo de *Futurama* usando un modelo de OpenAI a través de LangChain.
+Cualquier usuario autenticado puede enviar mensajes y recibir respuestas en
+español basadas en un prompt de sistema centrado en la enciclopedia de la serie.
+
+### Arquitectura
+
+El flujo es el siguiente:
+
+1. El frontend envía POST `/api/ai/chat` con `{ "message": "..." }`.
+2. El router `backend/app/routers/ai.py` verifica el token de Clerk y crea un
+   `ChatOpenAI` usando la clave `OPENAI_API_KEY`.
+3. LangChain formatea los mensajes (prompt de sistema + humano) y consulta la
+   API de OpenAI.
+4. La respuesta se devuelve al cliente y se muestra en la interfaz.
+
+![Diagrama de integración IA](docs/AIChatIntegration.svg)
+
+### Variables de entorno necesarias
+
+- `OPENAI_API_KEY` – clave de OpenAI (ChatGPT) usada por el servicio.
+- El resto de las variables (`DATABASE_URL`, `CLERK_*`, etc.) se mantienen igual.
+
+### Uso desde el frontend
+
+El helper `chatWithAI` en `frontend/src/lib/api.js` encapsula la petición:
+
+```js
+export const chatWithAI = (message) => api.post('/api/ai/chat', { message })
+```
+
+El cliente `api` ya envía el encabezado `Authorization` con el token de Clerk.
+
+### Consideraciones
+
+- El router gestiona errores comunes (clave inválida, rate limit, timeouts) y
+  retorna códigos HTTP apropiados.
+- El prompt de Futurama está definido en `backend/app/routers/ai.py` y se puede
+  ajustar para ampliar o cambiar el tema.
 
 ---
 

@@ -1,26 +1,12 @@
 import { SignInButton, SignUpButton } from '@clerk/clerk-react'
 import { LockIcon, SparklesIcon, PackageIcon, BoltIcon, RocketIcon } from '../components/Icons'
+import ParticleRing from '../components/ParticleRing'
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-pe-green/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pe-red/5 rounded-full blur-3xl" />
-        {/* Stars */}
-        {Array.from({ length: 40 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-0.5 h-0.5 bg-white/40 rounded-full"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              opacity: Math.random() * 0.7 + 0.1,
-            }}
-          />
-        ))}
-      </div>
+      {/* 3D Particle Ring Background */}
+      <ParticleRing />
 
       <div className="relative z-10 max-w-2xl animate-slide-up">
         {/* Logo */}

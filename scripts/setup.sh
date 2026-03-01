@@ -117,7 +117,7 @@ echo -e "${YELLOW}[4/5] Configurando Frontend (React + Vite)...${NC}"
 cd "$ROOT_DIR/frontend"
 
 echo -e "  Instalando dependencias de Node.js..."
-npm install --silent
+npm install --silent --legacy-peer-deps
 echo -e "  ${GREEN}✓ Dependencias del frontend instaladas${NC}"
 
 # Crear .env si no existe

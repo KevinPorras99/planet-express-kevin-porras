@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(npm install three @react-three/fiber @react-three/drei)",
-      "Bash(npm install three @react-three/fiber@8 @react-three/drei@9 --legacy-peer-deps)"
-    ]
-  }
-}

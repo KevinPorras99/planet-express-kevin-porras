@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/clerk-react'
 import { AppProvider, useAppContext } from './contexts/AppContext'
 import Layout from './components/Layout'
+import { RocketIcon } from './components/Icons'
 
 // Pages
 import LandingPage from './pages/LandingPage'
@@ -16,7 +17,7 @@ function LoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center animate-pulse">
-        <div className="text-4xl mb-4">🚀</div>
+        <div className="text-4xl mb-4"><RocketIcon className="w-12 h-12 mx-auto text-pe-light" /></div>
         <p className="font-mono text-pe-muted text-sm">
           Syncing with Planet Express HQ...
         </p>
@@ -35,7 +36,7 @@ function HomeRedirect() {
   return <Navigate to="/my-shipments" replace />
 }
 
-// 🔐 Route guards
+// Auth route guards
 function AdminRoute({ children }) {
   const { loading, isAdmin } = useAppContext()
   if (loading) return <LoadingScreen />
@@ -60,7 +61,7 @@ function CustomerRoute({ children }) {
 function AppRoutes() {
   return (
     <>
-      {/* 🔐 Clerk Header */}
+      {/* Clerk Header */}
       <header className="p-4 flex justify-end gap-4 border-b">
         <SignedOut>
           <SignInButton />

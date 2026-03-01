@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { listShipments, processShipment, cancelShipment } from '../lib/api'
 import StatusBadge from '../components/StatusBadge'
+import { SparklesIcon, ChartIcon, BoltIcon } from '../components/Icons'
 
 const PREDEFINED_ROUTES = [
   'Ruta Alfa-7', 'Ruta Nebulosa', 'Corredor Omicron-7',
@@ -94,7 +95,9 @@ export default function AgentPanel() {
         </div>
       ) : shipments.length === 0 ? (
         <div className="card text-center py-12">
-          <p className="text-4xl mb-3">🌙</p>
+          <div className="text-4xl mb-3 flex items-center justify-center">
+            <SparklesIcon className="w-10 h-10 text-pe-muted" />
+          </div>
           <p className="text-pe-light font-display font-semibold">No shipments with this status</p>
         </div>
       ) : (
@@ -119,7 +122,7 @@ export default function AgentPanel() {
                     </p>
                     <p className="text-pe-muted text-xs">{s.origin_galaxy} → {s.dest_galaxy}</p>
                     {s.assigned_route && (
-                      <p className="text-pe-green text-xs">🗺 {s.assigned_route}</p>
+                      <p className="text-pe-green text-xs"><ChartIcon className="w-3 h-3 inline-block mr-1" />{s.assigned_route}</p>
                     )}
                   </td>
                   <td>
@@ -128,7 +131,7 @@ export default function AgentPanel() {
                   <td>
                     <p className="text-pe-light text-sm capitalize">{s.package_type}</p>
                     <p className="text-pe-muted text-xs">{s.weight_kg} kg</p>
-                    {s.is_urgent && <span className="text-red-400 text-xs">⚡ Urgent</span>}
+                    {s.is_urgent && <span className="text-red-400 text-xs"><BoltIcon className="w-4 h-4 inline-block mr-1" />Urgent</span>}
                   </td>
                   <td><StatusBadge status={s.status} /></td>
                   <td className="text-pe-muted text-xs">
@@ -212,9 +215,9 @@ export default function AgentPanel() {
                   required
                 />
               </div>
-              <div className="flex gap-3 pt-2">
+                <div className="flex gap-3 pt-2">
                 <button type="submit" disabled={submitting} className="btn-primary flex-1">
-                  {submitting ? '⟳ Processing...' : '✓ Mark Ready for Transport'}
+                  {submitting ? 'Processing...' : 'Mark Ready for Transport'}
                 </button>
                 <button type="button" onClick={() => setProcessing(null)} className="btn-secondary">
                   Cancel

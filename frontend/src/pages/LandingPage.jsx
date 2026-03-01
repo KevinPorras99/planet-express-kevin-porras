@@ -1,4 +1,5 @@
 import { SignInButton, SignUpButton } from '@clerk/clerk-react'
+import { LockIcon, SparklesIcon, PackageIcon, BoltIcon, RocketIcon } from '../components/Icons'
 
 export default function LandingPage() {
   return (
@@ -25,19 +26,19 @@ export default function LandingPage() {
         {/* Logo */}
         <div className="mb-8">
           <div className="w-48 h-48 flex items-center justify-center mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-pe-green/20 to-pe-red/20 border-2 border-pe-green/40 shadow-2xl shadow-pe-green/20">
-            <img 
-              src="/planet-express-logo-removebg.png" 
+            <img
+              src="/planet-express-logo-removebg.png"
               alt="Planet Express Logo"
               className="w-full h-full object-cover animate-pulse-glow"
               onError={(e) => {
-                // Si la imagen no carga, mostrar emoji
                 e.target.style.display = 'none'
-                const emoji = document.createElement('div')
-                emoji.className = 'text-6xl animate-pulse-glow absolute'
-                emoji.textContent = '🚀'
-                e.target.parentElement.appendChild(emoji)
+                const fallback = e.target.parentElement.querySelector('.fallback-icon')
+                if (fallback) fallback.style.display = 'flex'
               }}
             />
+            <div className="fallback-icon hidden items-center justify-center absolute">
+              <RocketIcon className="w-24 h-24 text-pe-light" />
+            </div>
           </div>
           <h1 className="font-display font-800 text-4xl sm:text-5xl text-pe-light mb-2 tracking-tight">
             PLANET EXPRESS
@@ -55,21 +56,21 @@ export default function LandingPage() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <SignInButton mode="modal">
             <button className="btn-primary text-base py-3 px-8 flex items-center gap-2 justify-center">
-              <span>🔐</span> Sign In
+              <LockIcon className="w-5 h-5" /> Sign In
             </button>
           </SignInButton>
           <SignUpButton mode="modal">
             <button className="btn-secondary text-base py-3 px-8 flex items-center gap-2 justify-center">
-              <span>✨</span> Create Account
+              <SparklesIcon className="w-5 h-5" /> Create Account
             </button>
           </SignUpButton>
         </div>
 
         <div className="mt-16 grid grid-cols-3 gap-4 sm:gap-8">
           {[
-            { icon: '📦', label: 'Track Packages', desc: 'Real-time status updates' },
-            { icon: '🌌', label: 'Intergalactic', desc: 'Across any galaxy' },
-            { icon: '⚡', label: 'Express Routes', desc: 'Urgent deliveries available' },
+            { icon: <PackageIcon className="w-7 h-7 mx-auto" />, label: 'Track Packages', desc: 'Real-time status updates' },
+            { icon: <SparklesIcon className="w-7 h-7 mx-auto" />, label: 'Intergalactic', desc: 'Across any galaxy' },
+            { icon: <BoltIcon className="w-7 h-7 mx-auto" />, label: 'Express Routes', desc: 'Urgent deliveries available' },
           ].map((f) => (
             <div key={f.label} className="text-center">
               <div className="text-2xl mb-2">{f.icon}</div>

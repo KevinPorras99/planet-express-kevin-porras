@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { listMyShipments, cancelShipment } from '../lib/api'
 import StatusBadge from '../components/StatusBadge'
+import { PlusIcon, SparklesIcon, BoltIcon, ChartIcon } from '../components/Icons'
 
 export default function MyShipments() {
   const [shipments, setShipments] = useState([])
@@ -44,7 +45,7 @@ export default function MyShipments() {
           <p className="text-pe-muted text-sm mt-1">Track your intergalactic deliveries</p>
         </div>
         <button onClick={() => navigate('/new-shipment')} className="btn-primary flex items-center gap-2">
-          <span>➕</span>
+          <PlusIcon className="w-4 h-4" />
           <span className="hidden sm:inline">New Shipment</span>
         </button>
       </div>
@@ -57,7 +58,9 @@ export default function MyShipments() {
         </div>
       ) : shipments.length === 0 ? (
         <div className="card text-center py-12">
-          <p className="text-4xl mb-3">🌌</p>
+          <div className="text-4xl mb-3 flex items-center justify-center">
+            <SparklesIcon className="w-10 h-10 text-pe-muted" />
+          </div>
           <p className="text-pe-light font-display font-semibold">No shipments yet</p>
           <p className="text-pe-muted text-sm mt-2">The universe awaits your first delivery!</p>
           <button onClick={() => navigate('/new-shipment')} className="btn-primary mt-4">
@@ -73,7 +76,7 @@ export default function MyShipments() {
                   <div className="flex items-center gap-3 mb-2 flex-wrap">
                     <StatusBadge status={s.status} />
                     {s.is_urgent && (
-                      <span className="badge bg-red-500/15 text-red-400 border border-red-500/30">⚡ URGENT</span>
+                      <span className="badge bg-red-500/15 text-red-400 border border-red-500/30"><BoltIcon className="w-4 h-4 inline-block mr-1" />URGENT</span>
                     )}
                     <span className="badge bg-pe-dark-3 text-pe-muted border border-pe-dark-4">
                       {s.package_type}
@@ -86,13 +89,13 @@ export default function MyShipments() {
                     {s.weight_kg} kg · ID: {s.id.slice(0, 8)}...
                   </p>
                   {s.assigned_route && (
-                    <p className="text-pe-green text-xs mt-1">🗺 Route: {s.assigned_route}</p>
+                    <p className="text-pe-green text-xs mt-1"><ChartIcon className="w-3 h-3 inline-block mr-1" />Route: {s.assigned_route}</p>
                   )}
                   {s.shipping_price && (
-                    <p className="text-pe-yellow text-xs">💰 Price: ∂{s.shipping_price} memo-chips</p>
+                    <p className="text-pe-yellow text-xs">Price: ∂{s.shipping_price} memo-chips</p>
                   )}
                   {s.cancel_reason && (
-                    <p className="text-red-400 text-xs mt-1">✗ {s.cancel_reason}</p>
+                    <p className="text-red-400 text-xs mt-1">{s.cancel_reason}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">

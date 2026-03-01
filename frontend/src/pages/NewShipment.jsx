@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createShipment } from '../lib/api'
+import { RocketIcon, PackageIcon, ChartIcon, BoltIcon, GearIcon } from '../components/Icons'
 
 const GALAXIES = [
   'Milky Way', 'Andromeda', 'Omicron Persei', 'Neutral Zone',
@@ -70,7 +71,7 @@ export default function NewShipment() {
     return (
       <div className="max-w-lg mx-auto animate-slide-up">
         <div className="card text-center">
-          <div className="text-5xl mb-4">🚀</div>
+          <div className="text-5xl mb-4 flex items-center justify-center"><RocketIcon className="w-12 h-12 text-pe-light" /></div>
           <h2 className="font-display font-800 text-xl text-pe-light mb-2">Shipment Created!</h2>
           <p className="text-pe-muted text-sm mb-4">Your package is in capable hands — or claws, or tentacles.</p>
           <div className="bg-pe-dark-3 rounded-lg p-3 mb-6">
@@ -107,7 +108,7 @@ export default function NewShipment() {
         {/* Origin */}
         <div className="card">
           <h3 className="font-display font-semibold text-pe-light mb-4 flex items-center gap-2">
-            <span>📍</span> Origin
+            <ChartIcon className="w-5 h-5" /> Origin
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -130,7 +131,7 @@ export default function NewShipment() {
         {/* Destination */}
         <div className="card">
           <h3 className="font-display font-semibold text-pe-light mb-4 flex items-center gap-2">
-            <span>🎯</span> Destination
+            <ChartIcon className="w-5 h-5" /> Destination
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -153,16 +154,16 @@ export default function NewShipment() {
         {/* Package details */}
         <div className="card">
           <h3 className="font-display font-semibold text-pe-light mb-4 flex items-center gap-2">
-            <span>📦</span> Package Details
+            <PackageIcon className="w-5 h-5" /> Package Details
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-pe-muted text-xs font-mono mb-2 uppercase">Package Type *</label>
               <select className="input" value={form.package_type} onChange={(e) => set('package_type', e.target.value)} required>
                 <option value="">Select type...</option>
-                <option value="regular">📦 Regular</option>
-                <option value="fragile">🫧 Fragile</option>
-                <option value="weapons">⚔️ Weapons</option>
+                <option value="regular">Regular</option>
+                <option value="fragile">Fragile</option>
+                <option value="weapons">Weapons</option>
               </select>
             </div>
             <div>
@@ -182,12 +183,12 @@ export default function NewShipment() {
           </div>
 
           <div className="mt-4">
-            <label className="flex items-center gap-3 cursor-pointer group">
+              <label className="flex items-center gap-3 cursor-pointer group">
               <div className={`w-10 h-6 rounded-full transition-colors ${form.is_urgent ? 'bg-pe-red' : 'bg-pe-dark-4'} relative`}>
                 <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${form.is_urgent ? 'left-5' : 'left-1'}`} />
               </div>
               <input type="checkbox" className="sr-only" checked={form.is_urgent} onChange={(e) => set('is_urgent', e.target.checked)} />
-              <span className="text-pe-light text-sm">⚡ Mark as urgent</span>
+              <span className="text-pe-light text-sm"><BoltIcon className="w-4 h-4 inline-block mr-1" />Mark as urgent</span>
               {form.is_urgent && <span className="text-xs text-pe-red font-mono">+PRIORITY FEE</span>}
             </label>
           </div>
@@ -195,9 +196,9 @@ export default function NewShipment() {
 
         <button type="submit" disabled={loading} className="btn-primary w-full text-center justify-center flex items-center gap-2 py-3">
           {loading ? (
-            <><span className="animate-spin">⟳</span> Launching shipment...</>
+            <>Launching shipment...</>
           ) : (
-            <><span>🚀</span> Submit Shipment Request</>
+            <><RocketIcon className="w-5 h-5" /> Submit Shipment Request</>
           )}
         </button>
       </form>

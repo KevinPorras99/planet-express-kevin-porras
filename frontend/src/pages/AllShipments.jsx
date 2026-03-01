@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom'
 import { listShipments, updateShipmentStatus } from '../lib/api'
 import StatusBadge from '../components/StatusBadge'
 import { useAppContext } from '../contexts/AppContext'
+import { SparklesIcon, BoltIcon } from '../components/Icons'
 
 const STATUSES = ['pending', 'ready_for_transport', 'in_transit', 'delivered', 'cancelled']
 
@@ -89,7 +90,9 @@ export default function AllShipments() {
         </div>
       ) : shipments.length === 0 ? (
         <div className="card text-center py-12">
-          <p className="text-4xl mb-3">📭</p>
+          <div className="text-4xl mb-3 flex items-center justify-center">
+            <SparklesIcon className="w-10 h-10 text-pe-muted" />
+          </div>
           <p className="text-pe-light font-display font-semibold">No shipments found</p>
         </div>
       ) : (
@@ -119,7 +122,7 @@ export default function AllShipments() {
                   </td>
                   <td>
                     <p className="text-pe-light text-sm capitalize">{s.package_type}</p>
-                    <p className="text-pe-muted text-xs">{s.weight_kg} kg {s.is_urgent ? '⚡' : ''}</p>
+                    <p className="text-pe-muted text-xs">{s.weight_kg} kg {s.is_urgent ? <BoltIcon className="w-3 h-3 inline-block ml-1" /> : ''}</p>
                   </td>
                   <td className="text-pe-yellow text-sm">
                     {s.shipping_price ? `∂${s.shipping_price}` : '—'}

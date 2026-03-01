@@ -2,23 +2,24 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useClerk } from '@clerk/clerk-react'
 import { useAppContext } from '../contexts/AppContext'
+import { ChartIcon, PackageIcon, PlusIcon, UsersIcon, GearIcon } from './Icons'
 
 const NAV_LINKS = {
   admin: [
-    { to: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { to: '/shipments', label: 'All Shipments', icon: '📦' },
+    { to: '/dashboard', label: 'Dashboard', icon: <ChartIcon className="w-4 h-4" /> },
+    { to: '/shipments', label: 'All Shipments', icon: <PackageIcon className="w-4 h-4" /> },
     // admins can also act as customers when needed
-    { to: '/my-shipments', label: 'My Shipments', icon: '📦' },
-    { to: '/new-shipment', label: 'New Shipment', icon: '➕' },
-    { to: '/users', label: 'Users', icon: '👥' },
+    { to: '/my-shipments', label: 'My Shipments', icon: <PackageIcon className="w-4 h-4" /> },
+    { to: '/new-shipment', label: 'New Shipment', icon: <PlusIcon className="w-4 h-4" /> },
+    { to: '/users', label: 'Users', icon: <UsersIcon className="w-4 h-4" /> },
   ],
   agent: [
-    { to: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { to: '/agent', label: 'Processing Panel', icon: '⚙️' },
+    { to: '/dashboard', label: 'Dashboard', icon: <ChartIcon className="w-4 h-4" /> },
+    { to: '/agent', label: 'Processing Panel', icon: <GearIcon className="w-4 h-4" /> },
   ],
   customer: [
-    { to: '/my-shipments', label: 'My Shipments', icon: '📦' },
-    { to: '/new-shipment', label: 'New Shipment', icon: '➕' },
+    { to: '/my-shipments', label: 'My Shipments', icon: <PackageIcon className="w-4 h-4" /> },
+    { to: '/new-shipment', label: 'New Shipment', icon: <PlusIcon className="w-4 h-4" /> },
   ],
 }
 
@@ -134,7 +135,7 @@ export default function Navbar() {
               onClick={handleSignOut}
               className="w-full text-left flex items-center gap-2 px-3 py-3 rounded-lg text-pe-muted hover:text-pe-light hover:bg-pe-dark-3 text-sm transition-colors mt-2 border-t border-pe-dark-3"
             >
-              🚪 Sign Out
+              Sign Out
             </button>
           </div>
         )}

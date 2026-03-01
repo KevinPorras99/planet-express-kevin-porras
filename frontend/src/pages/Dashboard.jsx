@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getDashboardStats } from '../lib/api'
+import { PackageIcon, RocketIcon, SparklesIcon, BoltIcon, ChartIcon } from '../components/Icons'
 
 const CARDS = [
   {
     key: 'processed',
     label: 'Processed',
     status: 'ready_for_transport',
-    icon: '📦',
+    icon: <PackageIcon className="w-6 h-6" />,
     color: 'from-blue-600/20 to-blue-500/5',
     border: 'border-blue-500/30',
     text: 'text-blue-400',
@@ -17,7 +18,7 @@ const CARDS = [
     key: 'in_transit',
     label: 'En Route',
     status: 'in_transit',
-    icon: '🚀',
+    icon: <RocketIcon className="w-6 h-6" />,
     color: 'from-purple-600/20 to-purple-500/5',
     border: 'border-purple-500/30',
     text: 'text-purple-400',
@@ -27,7 +28,7 @@ const CARDS = [
     key: 'delivered',
     label: 'Delivered',
     status: 'delivered',
-    icon: '✅',
+    icon: <SparklesIcon className="w-6 h-6" />,
     color: 'from-green-600/20 to-green-500/5',
     border: 'border-green-500/30',
     text: 'text-green-400',
@@ -37,7 +38,7 @@ const CARDS = [
     key: 'cancelled',
     label: 'Cancelled',
     status: 'cancelled',
-    icon: '✗',
+    icon: <BoltIcon className="w-6 h-6" />,
     color: 'from-red-600/20 to-red-500/5',
     border: 'border-red-500/30',
     text: 'text-red-400',
@@ -78,7 +79,7 @@ export default function Dashboard() {
           </p>
         </div>
         <button onClick={fetchStats} className="btn-secondary flex items-center gap-2 text-sm">
-          <span className={loading ? 'animate-spin' : ''}>↻</span>
+          <ChartIcon className={loading ? 'w-4 h-4 animate-spin' : 'w-4 h-4'} />
           Refresh
         </button>
       </div>

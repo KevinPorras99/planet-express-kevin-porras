@@ -106,6 +106,15 @@ cd planet-express-kevin-porras
 chmod +x scripts/setup.sh scripts/start.sh
 ```
 
+> **Nota:** los scripts (`setup.sh` y `start.sh`) están diseñados para
+> Linux Mint 22 / Ubuntu 22.04+ y automatizan la configuración de Python,
+> Node y creación de entornos. Si tu host cumple con esos requisitos,
+> simplemente ejecútalos según se muestra a continuación.
+
+### 3. Configurar variables de entorno
+
+(continúa…)
+
 ### 3. Configurar variables de entorno
 
 ```bash

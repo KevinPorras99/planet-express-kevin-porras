@@ -1,9 +1,27 @@
-import { useRef } from "react";
+import { Component, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sphere } from "@react-three/drei";
 import { pointsInner, pointsOuter } from "./particleUtils";
 
-const ParticleRing = ({ particleColor, palette }) => {
+class ParticleRingErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
+
+const ParticleRingCanvas = ({ particleColor, palette }) => {
   return (
     <Canvas
       camera={{ position: [10, -7.5, -5] }}
@@ -64,5 +82,11 @@ const Point = ({ position, color, glow }) => {
     </Sphere>
   );
 };
+
+const ParticleRing = (props) => (
+  <ParticleRingErrorBoundary>
+    <ParticleRingCanvas {...props} />
+  </ParticleRingErrorBoundary>
+);
 
 export default ParticleRing;

@@ -8,8 +8,6 @@ class Settings(BaseSettings):
     CLERK_SECRET_KEY: str
     CLERK_PUBLISHABLE_KEY: str
     CLERK_JWKS_URL: str
-    CLERK_DOMAIN: str
-    CLERK_AUDIENCE: str = "authenticated"
     APP_ENV: str = "development"
     FRONTEND_URL: str = "http://localhost:5173"
 

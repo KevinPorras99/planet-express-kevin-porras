@@ -67,3 +67,6 @@ logs/
 # Misc
 *.lock
 *.bak
+backend/venv/
+**/__pycache__/
+**/*.pyc

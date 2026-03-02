@@ -32,7 +32,7 @@ env/
 
 # Environment files
 .env
-.env.*
+
 # keep example env files tracked
 !.env.example
 
